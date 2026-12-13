@@ -131,7 +131,7 @@ tar Jcf "${gcc_tarball}" -C "${workdir}" "${gcc_name}"
 
 # Maybe copy to S3 storage.
 if [ -n "${s3}" ]; then
-	aws s3 cp --storage-class REDUCED_REDUNDANCY "${gcc_tarball}" "${s3}"
+	aws s3 cp "${gcc_tarball}" "${s3}"
 fi
 
 # State outcome.
